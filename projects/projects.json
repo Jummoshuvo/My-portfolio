@@ -1,0 +1,53 @@
+[
+  {
+    "name": "StockMarket Prediction",
+    "desc": "Fully AI Focused stock market prediction web app built using Django, Python, HTML, CSS, JavaScript. Implements various ML algorithms.",
+    "image": "StockMarket.jpg",
+    "category": "Web-based",
+    "links": {
+      "view": "https://stock-market-prediction-wvg2.onrender.com/",
+      "code": "https://github.com/Jummoshuvo/Stock-Market-Prediction"
+    }
+  },
+  {
+    "name": "Travel Agency website",
+    "desc": "Travel Agency web app built using Django, Python, HTML, CSS, JavaScript.",
+    "image": "Travel_Agency.jpg",
+    "category": "Web-based",
+    "links": {
+      "view": "https://github.com/Jummoshuvo/Travel-Agency--Travela",
+      "code": "https://github.com/Jummoshuvo/Travel-Agency--Travela"
+    }
+  },
+  {
+    "name": "Moodmate",
+    "desc": "AI Focused Emotion Detection web app built using Django, Python, HTML, CSS, JavaScript. Implements various DL algorithms.",
+    "image": "Moodmate.jpg",
+    "category": "Web-based",
+    "links": {
+      "view": "https://stock-market-prediction-wvg2.onrender.com/",
+      "code": "https://github.com/Jummoshuvo/Stock-Market-Prediction"
+    }
+  },
+  {
+    "name": "3D-Air combat game",
+    "desc": "This is simple 3d air combat game using by python openGL.",
+    "image": "3D game.jpg",
+    "category": "Web-based",
+    "links": {
+      "view": "https://github.com/Jummoshuvo/3D-Air-Combat-game",
+      "code": "https://github.com/Jummoshuvo/3D-Air-Combat-game"
+    }
+  },
+  {
+    "name": "Drink Card Practice Project",
+    "desc": "Fully AI Focused stock market prediction web app built using Django, Python, HTML, CSS, JavaScript. Implements various ML algorithms.",
+    "image": "drink_card.jpg",
+    "category": "Web-based",
+    "links": {
+      "view": "https://github.com/Jummoshuvo/Drink-card-practice-projectt-",
+      "code": "https://github.com/Jummoshuvo/Drink-card-practice-projectt-"
+    }
+  }
+
+]
