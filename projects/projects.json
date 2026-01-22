@@ -41,7 +41,7 @@
   },
   {
     "name": "Drink Card Practice Project",
-    "desc": "Fully AI Focused stock market prediction web app built using Django, Python, HTML, CSS, JavaScript. Implements various ML algorithms.",
+    "desc": "Fully web app built using Django, Python, HTML, CSS, JavaScript.",
     "image": "drink_card.jpg",
     "category": "Web-based",
     "links": {
