@@ -29,8 +29,13 @@ $(document).ready(function () {
         });
     });
 
-    // smooth scrolling
+    // smooth scrolling (only for same-page anchors; allow cross-page links like ../#work to navigate)
     $('a[href*="#"]').on('click', function (e) {
+        var href = $(this).attr('href');
+        if (!href || href === '#') return;
+        var linkPath = this.pathname.replace(/\/index\.html$/i, '') || '/';
+        var currentPath = window.location.pathname.replace(/\/index\.html$/i, '') || '/';
+        if (linkPath !== currentPath) return;
         e.preventDefault();
         $('html, body').animate({
             scrollTop: $($(this).attr('href')).offset().top,
@@ -135,7 +140,7 @@ document.addEventListener('visibilitychange',
 
 // <!-- typed js effect starts -->
 var typed = new Typed(".typing-text", {
-    strings: ["frontend development", "backend development", "full stack development"],
+    strings: ["Backend development", "AI development", "full stack development"],
     loop: true,
     typeSpeed: 50,
     backSpeed: 25,
@@ -144,11 +149,14 @@ var typed = new Typed(".typing-text", {
 // <!-- typed js effect ends -->
 
 async function fetchData(type = "skills") {
-    let response
-    type === "skills" ?
-        response = await fetch("skills.json")
-        :
-        response = await fetch("./projects/projects.json")
+    let response;
+    if (type === "skills") {
+        response = await fetch("skills.json");
+    } else {
+        var isProjectsPage = window.location.pathname.indexOf("projects") !== -1;
+        var projectsUrl = isProjectsPage ? "./projects.json" : "./projects/projects.json";
+        response = await fetch(projectsUrl);
+    }
     const data = await response.json();
     return data;
 }
@@ -170,11 +178,14 @@ function showSkills(skills) {
 
 function showProjects(projects) {
     let projectsContainer = document.querySelector("#work .box-container");
+    if (!projectsContainer) return;
+    var isProjectsPage = window.location.pathname.indexOf("projects") !== -1;
+    var assetBase = isProjectsPage ? "../" : "./";
     let projectHTML = "";
     projects.slice(0, 10).filter(project => project.category != "android").forEach(project => {
         projectHTML += `
         <div class="box tilt">
-      <img draggable="false" src="/assets/images/projects/${project.image}" alt="project" />
+      <img draggable="false" src="${assetBase}assets/images/projects/${project.image}" alt="project" />
       <div class="content">
         <div class="tag">
         <h3>${project.name}</h3>
@@ -196,6 +207,16 @@ function showProjects(projects) {
         max: 15,
     });
     // <!-- tilt js effect ends -->
+
+    if (isProjectsPage && typeof $ !== "undefined" && $.fn.isotope) {
+        $(".box-container").isotope({ itemSelector: ".box", layoutMode: "fitRows" });
+        $(".button-group .btn").on("click", function () {
+            $(".button-group .btn").removeClass("is-checked");
+            $(this).addClass("is-checked");
+            var filter = $(this).attr("data-filter");
+            $(".box-container").isotope({ filter: filter });
+        });
+    }
 
     /* ===== SCROLL REVEAL ANIMATION ===== */
     const srtop = ScrollReveal({

@@ -656,9 +656,16 @@ header .navbar ul li a:hover {
   /* background: #010124; */
   background: linear-gradient(to bottom, #000031, #00002c);
 }
+body.projects-page .work {
+  padding-top: 8rem;
+}
 .work h2 {
   color: #fff;
   padding: 1rem;
+}
+.work h2.heading {
+  margin-bottom: 2rem;
+  display: block;
 }
 .work .heading span {
   color: rgb(255, 230, 0);
